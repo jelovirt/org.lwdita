@@ -327,6 +327,10 @@
       </table>
     </xsl:variable>
     <xsl:apply-templates select="$html" mode="render-html"/>
+    <xsl:if test="following-sibling::*">
+      <xsl:value-of select="$linefeed"/>
+      <xsl:value-of select="$linefeed"/>
+    </xsl:if>
   </xsl:template>
 
   <xsl:template name="process-tablecell-contents">
