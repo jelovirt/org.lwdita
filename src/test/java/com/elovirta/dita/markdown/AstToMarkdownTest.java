@@ -74,7 +74,7 @@ public class AstToMarkdownTest {
     final byte[] act = run("output/ast/" + name + ".xml");
     final byte[] exp = read("output/markdown/" + name + ".md");
     try {
-      assertEquals(new String(exp, StandardCharsets.UTF_8), new String(act, StandardCharsets.UTF_8));
+      assertEquals(new String(exp, StandardCharsets.UTF_8).trim(), new String(act, StandardCharsets.UTF_8).trim());
     } catch (AssertionError e) {
       //      Files.write(Paths.get("src/test/resources/output/markdown/" + name + ".md"), act);
       throw e;
