@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pandoc>
+  <header level="2">Learn C #</header>
+  <para>Issue #4794 (and specializations of <code>@props</code>) or a | b</para>
+  <para><link href="https://example.com/4794">#4794</link></para>
+  <para># not a heading</para>
+  <para>line<linebreak/># not a heading</para>
+  <para>#hashtag</para>
+  <para>Markup *a* _b_ `c` \d {e} [f](g) &lt;h> &amp;amp;</para>
+  <para><code>#(){}|</code></para>
+  <table>
+    <col/>
+    <thead><tr><tablecell>Head</tablecell></tr></thead>
+    <tbody><tr><tablecell>a | b (#1)</tablecell></tr></tbody>
+  </table>
+</pandoc>

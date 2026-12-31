@@ -109,6 +109,28 @@
 
   <xsl:template match="prop" mode="ast"/>
 
+  <!-- Only escape number sign and pipe where they would be markup, and never escape parentheses -->
+  <xsl:template match="text()[not(parent::code or parent::codeblock)]" mode="ast">
+    <xsl:variable name="chars" as="xs:string"
+                  select="concat('*_\\`\{\}\[\]',
+                                 if (ancestor::tablecell) then '|' else '',
+                                 if (ast:is-heading-markup(.)) then '#' else '')"/>
+    <xsl:variable name="escaped" as="xs:string"
+                  select="replace(., concat('([', $chars, '])'), '\\$1')"/>
+    <xsl:value-of select="replace(replace(replace($escaped, '&amp;', '&amp;amp;'), '&gt;', '&amp;gt;'), '&lt;', '&amp;lt;')"/>
+  </xsl:template>
+
+  <!-- Number signs start a heading at the start of a line and can end one in a heading -->
+  <xsl:function name="ast:is-heading-markup" as="xs:boolean">
+    <xsl:param name="text" as="text()"/>
+    <xsl:variable name="block" as="element()?" select="$text/ancestor::*[ast:is-block(.)][1]"/>
+    <xsl:variable name="starts-line" as="xs:boolean"
+                  select="exists($text/preceding-sibling::node()[1]/self::linebreak) or
+                          $text is ($block//text()[normalize-space(.)])[1]"/>
+    <xsl:sequence select="exists($text/ancestor::header) or
+                          ($starts-line and matches($text, '^\s*#{1,6}(\s|$)'))"/>
+  </xsl:function>
+
   <!-- Wrap inline content next to block content into paragraphs -->
   <xsl:template match="component[ast:is-block(.)] |
                        tablecell[component[ast:is-block(.)]]"

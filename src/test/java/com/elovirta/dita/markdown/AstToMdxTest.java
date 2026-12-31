@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 public class AstToMdxTest {
 
   @ParameterizedTest
-  @ValueSource(strings = { "component", "component-table" })
+  @ValueSource(strings = { "component", "component-table", "escape" })
   public void testAst(String name) throws Exception {
     final byte[] act = run("output/ast/mdx/" + name + ".xml");
     final byte[] exp = read("output/mdx/" + name + ".mdx");
