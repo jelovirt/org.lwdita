@@ -110,7 +110,7 @@
   <xsl:template match="prop" mode="ast"/>
 
   <!-- Only escape number sign and pipe where they would be markup, and never escape parentheses -->
-  <xsl:template match="text()[not(parent::code or parent::codeblock)]" mode="ast">
+  <xsl:template match="text()[not(parent::code or parent::codeblock or parent::entry)]" mode="ast">
     <xsl:variable name="chars" as="xs:string"
                   select="concat('*_\\`\{\}\[\]',
                                  if (ancestor::tablecell) then '|' else '',
@@ -118,6 +118,20 @@
     <xsl:variable name="escaped" as="xs:string"
                   select="replace(., concat('([', $chars, '])'), '\\$1')"/>
     <xsl:value-of select="replace(replace(replace($escaped, '&amp;', '&amp;amp;'), '&gt;', '&amp;gt;'), '&lt;', '&amp;lt;')"/>
+  </xsl:template>
+
+  <!-- YAML header value. Quote everything that YAML could read as markup or as something else than a string. -->
+  <xsl:template match="entry/text()[normalize-space(.)]" mode="ast">
+    <xsl:variable name="value" as="xs:string" select="normalize-space(.)"/>
+    <xsl:choose>
+      <xsl:when test="matches($value, '^\p{L}[\p{L}\p{N} _./()\-]*$') and
+                      not(matches($value, '^(true|false|yes|no|on|off|null|y|n)$', 'i'))">
+        <xsl:value-of select="$value"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:value-of select="concat('&quot;', replace($value, '([\\&quot;])', '\\$1'), '&quot;')"/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <!-- Number signs start a heading at the start of a line and can end one in a heading -->

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pandoc>
+  <head>
+    <map>
+      <entry key="title">Example: "PDF" and C:\ plug-in</entry>
+      <entry key="author">Plain author</entry>
+      <entry key="resourceid">4.4</entry>
+      <entry key="keyword"><array><entry>one_two</entry><entry>three, four</entry><entry>no</entry></array></entry>
+    </map>
+  </head>
+  <para>Text</para>
+</pandoc>
