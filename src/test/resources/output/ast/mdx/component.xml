@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pandoc xmlns:js="js">
+  <div>Text before <component name="Note">note text</component> text after.</div>
+  <para>Paragraph with <component name="Profile" inline="true"><prop name="audience"><js:array><js:string>novice</js:string><js:string>expert</js:string></js:array></prop>inline</component> component.</para>
+  <component name="Step">
+    <prop name="title" value="Define a &quot;target&quot; for R&amp;D"/>
+    <para>First.</para>
+    <para>Second.</para>
+  </component>
+  <bulletlist>
+    <li><component name="Tip">first in item</component></li>
+    <li>Item text <component name="Note"><para>one</para><para>two</para></component></li>
+  </bulletlist>
+  <blockquote><component name="Note">quoted</component></blockquote>
+</pandoc>

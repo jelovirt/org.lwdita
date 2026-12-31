@@ -249,9 +249,10 @@
     <xsl:value-of select="."/>
   </xsl:template>
 
-  <xsl:template match="table[*/tr/tablecell/(para | plain | codeblock | rawblock | blockquote | orderedlist | bulletlist | definitionlist | header | table | div)] |
+  <xsl:template match="table[*/tr/tablecell/(para | plain | codeblock | rawblock | blockquote | orderedlist | bulletlist | definitionlist | header | table | div | component[not(@inline = 'true')])] |
                        table[empty(thead)]"
                 mode="ast" priority="10">
+    <xsl:param name="indent" tunnel="yes" as="xs:string" select="''"/>
     <xsl:variable name="html" as="element()*">
       <table>
         <xsl:copy-of select="@*"/>
@@ -326,11 +327,19 @@
         <xsl:value-of select="$linefeed"/>
       </table>
     </xsl:variable>
-    <xsl:apply-templates select="$html" mode="render-html"/>
-    <xsl:if test="following-sibling::*">
+    <xsl:variable name="rendered" as="xs:string">
+      <xsl:value-of>
+        <xsl:apply-templates select="$html" mode="render-html"/>
+      </xsl:value-of>
+    </xsl:variable>
+    <xsl:for-each select="tokenize($rendered, '\n')">
+      <xsl:if test="normalize-space(.)">
+        <xsl:value-of select="$indent"/>
+      </xsl:if>
+      <xsl:value-of select="."/>
       <xsl:value-of select="$linefeed"/>
-      <xsl:value-of select="$linefeed"/>
-    </xsl:if>
+    </xsl:for-each>
+    <xsl:value-of select="$linefeed"/>
   </xsl:template>
 
   <xsl:template name="process-tablecell-contents">
@@ -551,6 +560,7 @@
       (:$node/self::definitionlist or $node/self::dt or:) $node/self::dd or
       (:$node/self::table or $node/self::thead or $node/self::tbody or $node/self::tr or $node/self::tablecell or:)
       $node/self::div or
+      $node/self::component[not(@inline = 'true')] or
       $node/self::null"/>
   </xsl:function>
 
@@ -569,6 +579,7 @@
       $node/self::table or $node/self::thead or $node/self::tbody or $node/self::tr or $node/self::tablecell or
       $node/self::div or
       $node/self::footnoteblock or
+      $node/self::component[not(@inline = 'true')] or
       $node/self::null"/>
   </xsl:function>
 

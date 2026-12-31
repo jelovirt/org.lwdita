@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pandoc>
+  <div>
+    <table><col/><tbody><tr><tablecell>Cell text <component name="Note">note text</component></tablecell></tr></tbody></table>
+  </div>
+  <para>After table.</para>
+  <orderedlist>
+    <li>Item <table><col/><tbody><tr><tablecell><para>Cell in list</para></tablecell></tr></tbody></table></li>
+    <li>Next item</li>
+  </orderedlist>
+</pandoc>
