@@ -163,6 +163,7 @@
 
   <target name="markdown_mdx.init">
     <property name="markdown.type" value="mdx"/>
+    <property name="args.xsl" value="${dita.plugin.org.lwdita.dir}/xsl/dita2mdx.xsl"/>
     <property name="out.ext" value=".mdx"/>
   </target>
 
